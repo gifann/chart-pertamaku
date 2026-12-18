@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Chart Pertamaku</title>
+  <style>
+    body { font-family: sans-serif; background: #F0F9FF; padding: 20px; margin: 0; }
+    h1   { color: #1E3A5F; text-align: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    @media (max-width: 600px) {
+      body  { padding: 12px; }
+      h1    { font-size: 1.4rem; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .card { padding: 14px; }
+    }
+  </style>
+  <!-- Chart.js dari CDN — tidak perlu install apa pun! -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Dashboard Penjualan Toko Ku</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Penjualan Bulanan (Bar)</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Tren Pengunjung (Line)</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Kategori Produk (Pie)</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // Data
+    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun'];
+    const penjualan = [95, 140, 175, 160, 230, 275];
+    const pengunjung = [650, 980, 1320, 1180, 1750, 2100];
+
+    // 1. BAR CHART
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: { labels: bulan,
+              datasets: [{ label: 'Penjualan (juta)',
+                           data: penjualan,
+                           backgroundColor: '#EF4444' }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Penjualan Jan–Jun 2026' } }
+      }
+    });
+
+    // 2. LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+      type: 'line',
+      data: { labels: bulan,
+              datasets: [{ label: 'Pengunjung',
+                           data: pengunjung,
+                           borderColor: '#F97316',
+                           backgroundColor: 'rgba(249,115,22,0.15)',
+                           tension: 0.4, fill: true }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Jumlah Pengunjung per Bulan' } }
+      }
+    });
+
+    // 3. PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: { labels: ['Elektronik','Fashion','Makanan','Lainnya'],
+              datasets: [{ data: [30, 32, 25, 13],
+                           backgroundColor:
+                             ['#EF4444','#F59E0B','#22C55E','#8B5CF6'] }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Persentase Kategori Produk (%)' } }
+      }
+    });
+  </script>
+</body>
+</html>

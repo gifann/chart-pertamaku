@@ -4,37 +4,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Chart Pertamaku</title>
-  <style>
-    body { font-family: sans-serif; background: #F0F9FF; padding: 20px; margin: 0; }
-    h1   { color: #1E3A5F; text-align: center; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-    .card { background: white; border-radius: 12px; padding: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    @media (max-width: 600px) {
-      body  { padding: 12px; }
-      h1    { font-size: 1.4rem; }
-      .grid { grid-template-columns: 1fr; gap: 14px; }
-      .card { padding: 14px; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --color-ink: #1E3A5F;
+      --color-ink-soft: #5B6B80;
+      --color-paper: #F4F7FB;
+      --color-line: #DCE3EC;
+      --color-merah: #EF4444;
+      --animate-naik: naik 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-garis: garis 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      @keyframes naik {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes garis {
+        from { transform: scaleY(0); }
+        to   { transform: scaleY(1); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <!-- Chart.js dari CDN — tidak perlu install apa pun! -->
+  <!-- Chart.js dari CDN - tidak perlu install apa pun! -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
-  <h1>Dashboard Penjualan Toko Ku</h1>
-  <div class="grid">
-    <div class="card">
-      <h3>Penjualan Bulanan (Bar)</h3>
-      <canvas id="barChart"></canvas>
+<body class="bg-paper font-sans text-ink antialiased">
+  <div class="mx-auto max-w-6xl px-4 pt-7 pb-10 md:px-6 md:pt-12 md:pb-16">
+
+    <header class="relative flex flex-col gap-6 pl-5 md:flex-row md:items-end md:justify-between">
+      <span class="absolute inset-y-0 left-0 w-1.5 origin-top rounded-full bg-merah animate-garis"></span>
+      <div class="animate-naik" style="animation-delay: 0.1s">
+        <p class="flex items-center gap-2 font-bold text-merah">
+          <i class="fa-solid fa-store"></i> Toko Ku
+        </p>
+        <h1 class="mt-1 text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-none tracking-tight">
+          Dashboard Penjualan
+        </h1>
+        <p class="mt-2 flex items-center gap-2 text-ink-soft">
+          <i class="fa-regular fa-calendar"></i> Januari - Juni 2026
+        </p>
+      </div>
+      <div class="animate-naik rounded-xl border border-line bg-white px-4 py-3 text-[0.9375rem] font-medium leading-relaxed" style="animation-delay: 0.25s">
+        <p class="flex items-center gap-2.5"><i class="fa-solid fa-user w-4 text-center text-merah"></i> Nama: Gifan Apriadi</p>
+        <p class="flex items-center gap-2.5"><i class="fa-solid fa-id-card w-4 text-center text-merah"></i> NIM: 103012300385</p>
+      </div>
+    </header>
+
+    <dl class="my-7 grid grid-cols-1 border-y border-line md:my-9 md:grid-cols-3">
+      <div class="animate-naik flex items-center gap-4 py-4 md:px-5" style="animation-delay: 0.35s">
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-merah/10 text-merah"><i class="fa-solid fa-sack-dollar"></i></span>
+        <div>
+          <dt class="text-sm text-ink-soft">Total penjualan</dt>
+          <dd class="text-2xl font-bold tabular-nums" id="totalJual">-</dd>
+        </div>
+      </div>
+      <div class="animate-naik flex items-center gap-4 border-t border-line py-4 md:border-t-0 md:border-l md:px-5" style="animation-delay: 0.45s">
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ink/10 text-ink"><i class="fa-solid fa-users"></i></span>
+        <div>
+          <dt class="text-sm text-ink-soft">Total pengunjung</dt>
+          <dd class="text-2xl font-bold tabular-nums" id="totalPengunjung">-</dd>
+        </div>
+      </div>
+      <div class="animate-naik flex items-center gap-4 border-t border-line py-4 md:border-t-0 md:border-l md:px-5" style="animation-delay: 0.55s">
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-600"><i class="fa-solid fa-trophy"></i></span>
+        <div>
+          <dt class="text-sm text-ink-soft">Bulan terlaris</dt>
+          <dd class="text-2xl font-bold tabular-nums" id="bulanTerbaik">-</dd>
+        </div>
+      </div>
+    </dl>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+      <div class="animate-naik min-w-0 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-merah/40 md:col-span-2 md:p-6" style="animation-delay: 0.65s">
+        <h3 class="flex items-center gap-2 text-[1.0625rem] font-bold"><i class="fa-solid fa-chart-column text-merah"></i> Penjualan Bulanan (Bar)</h3>
+        <p class="mt-0.5 mb-3.5 text-sm text-ink-soft">Dalam juta rupiah</p>
+        <canvas id="barChart" role="img" aria-label="Grafik batang penjualan bulanan Januari sampai Juni"></canvas>
+      </div>
+      <div class="animate-naik min-w-0 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-merah/40 md:p-6" style="animation-delay: 0.75s">
+        <h3 class="flex items-center gap-2 text-[1.0625rem] font-bold"><i class="fa-solid fa-chart-pie text-merah"></i> Kategori Produk (Pie)</h3>
+        <p class="mt-0.5 mb-3.5 text-sm text-ink-soft">Porsi penjualan per kategori</p>
+        <div class="mx-auto max-w-[300px]">
+          <canvas id="pieChart" role="img" aria-label="Grafik pie porsi penjualan per kategori produk"></canvas>
+        </div>
+      </div>
+      <div class="animate-naik min-w-0 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-merah/40 md:col-span-3 md:p-6" style="animation-delay: 0.85s">
+        <h3 class="flex items-center gap-2 text-[1.0625rem] font-bold"><i class="fa-solid fa-chart-line text-merah"></i> Tren Pengunjung (Line)</h3>
+        <p class="mt-0.5 mb-3.5 text-sm text-ink-soft">Jumlah pengunjung toko per bulan</p>
+        <canvas id="lineChart" role="img" aria-label="Grafik garis jumlah pengunjung per bulan"></canvas>
+      </div>
     </div>
-    <div class="card">
-      <h3>Tren Pengunjung (Line)</h3>
-      <canvas id="lineChart"></canvas>
-    </div>
-    <div class="card">
-      <h3>Kategori Produk (Pie)</h3>
-      <canvas id="pieChart"></canvas>
-    </div>
+
+    <footer class="mt-8 flex items-center gap-2 text-[0.8125rem] text-ink-soft">
+      <i class="fa-solid fa-code"></i> Dibuat dengan Chart.js, Tailwind CSS, dan Font Awesome · Praktikum Web Visualization
+    </footer>
   </div>
 
   <script>
@@ -43,16 +112,59 @@
     const penjualan = [95, 140, 175, 160, 230, 275];
     const pengunjung = [650, 980, 1320, 1180, 1750, 2100];
 
+    const geraknyaDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const angka = n => Math.round(n).toLocaleString('id-ID');
+    const totalJual = penjualan.reduce((a, b) => a + b, 0);
+    const totalPengunjung = pengunjung.reduce((a, b) => a + b, 0);
+    const iTerbaik = penjualan.indexOf(Math.max(...penjualan));
+
+    function hitungNaik(id, target, format, tunda) {
+      const el = document.getElementById(id);
+      if (geraknyaDikurangi) { el.textContent = format(target); return; }
+      const durasi = 1200;
+      setTimeout(() => {
+        const mulai = performance.now();
+        const langkah = sekarang => {
+          const t = Math.min((sekarang - mulai) / durasi, 1);
+          el.textContent = format(target * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(langkah);
+        };
+        requestAnimationFrame(langkah);
+      }, tunda);
+    }
+    hitungNaik('totalJual', totalJual, n => 'Rp' + angka(n) + ' jt', 400);
+    hitungNaik('totalPengunjung', totalPengunjung, n => angka(n) + ' orang', 500);
+    hitungNaik('bulanTerbaik', penjualan[iTerbaik], n => bulan[iTerbaik] + ' · Rp' + angka(n) + ' jt', 600);
+
+    const hp = window.matchMedia('(max-width: 767px)').matches;
+    Chart.defaults.locale = 'id-ID';
+    Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+    Chart.defaults.color = '#5B6B80';
+    Chart.defaults.plugins.title.color = '#1E3A5F';
+    Chart.defaults.plugins.title.align = 'start';
+    Chart.defaults.plugins.title.font = { size: 13, weight: '600' };
+    Chart.defaults.animation = geraknyaDikurangi ? false : { duration: 1100, easing: 'easeOutQuart' };
+    const grid = { color: '#EEF2F7' };
+    const tundaPerData = (ctx, mulai) =>
+      ctx.type === 'data' && ctx.mode === 'default' ? mulai + ctx.dataIndex * 120 : 0;
+
     // 1. BAR CHART
     new Chart(document.getElementById('barChart'), {
       type: 'bar',
       data: { labels: bulan,
               datasets: [{ label: 'Penjualan (juta)',
                            data: penjualan,
-                           backgroundColor: '#EF4444' }] },
+                           backgroundColor: '#EF4444',
+                           hoverBackgroundColor: '#DC2626',
+                           borderRadius: 6,
+                           maxBarThickness: 48 }] },
       options: {
         responsive: true,
-        plugins: { title: { display: true, text: 'Penjualan Jan–Jun 2026' } }
+        aspectRatio: hp ? 1.3 : 1.8,
+        animation: geraknyaDikurangi ? false : { delay: ctx => tundaPerData(ctx, 700) },
+        plugins: { title: { display: true, text: 'Penjualan Jan-Jun 2026' },
+                   legend: { display: false } },
+        scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid } }
       }
     });
 
@@ -62,12 +174,20 @@
       data: { labels: bulan,
               datasets: [{ label: 'Pengunjung',
                            data: pengunjung,
-                           borderColor: '#F97316',
-                           backgroundColor: 'rgba(249,115,22,0.15)',
+                           borderColor: '#1E3A5F',
+                           backgroundColor: 'rgba(30,58,95,0.08)',
+                           pointBackgroundColor: '#EF4444',
+                           pointRadius: 5,
+                           pointHoverRadius: 8,
+                           borderWidth: 3,
                            tension: 0.4, fill: true }] },
       options: {
         responsive: true,
-        plugins: { title: { display: true, text: 'Jumlah Pengunjung per Bulan' } }
+        aspectRatio: hp ? 1.5 : 3,
+        animation: geraknyaDikurangi ? false : { delay: ctx => tundaPerData(ctx, 900) },
+        plugins: { title: { display: true, text: 'Jumlah Pengunjung per Bulan' },
+                   legend: { display: false } },
+        scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid } }
       }
     });
 
@@ -77,12 +197,46 @@
       data: { labels: ['Elektronik','Fashion','Makanan','Lainnya'],
               datasets: [{ data: [30, 32, 25, 13],
                            backgroundColor:
-                             ['#EF4444','#F59E0B','#22C55E','#8B5CF6'] }] },
+                             ['#EF4444','#F59E0B','#1E3A5F','#94A3B8'],
+                           borderColor: '#FFFFFF',
+                           borderWidth: 2,
+                           hoverOffset: 10 }] },
       options: {
         responsive: true,
-        plugins: { title: { display: true, text: 'Persentase Kategori Produk (%)' } }
-      }
+        layout: { padding: 8 },
+        animation: geraknyaDikurangi ? false : { animateRotate: true, animateScale: true, duration: 1300, delay: 800 },
+        plugins: { title: { display: true, text: 'Persentase Kategori Produk (%)' },
+                   legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } },
+                   tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + persen(ctx.chart, ctx.dataIndex) } } }
+      },
+      plugins: [{
+        id: 'labelPersen',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          const kemajuan = chart.getDatasetMeta(0).data[0]?.circumference ?? 0;
+          if (kemajuan < 0.01) return;
+          const data = chart.data.datasets[0].data;
+          const total = data.reduce((a, b) => a + b, 0);
+          chart.getDatasetMeta(0).data.forEach((irisan, i) => {
+            const { x, y } = irisan.tooltipPosition();
+            ctx.save();
+            ctx.globalAlpha = Math.min(irisan.circumference / (2 * Math.PI * data[i] / total), 1);
+            ctx.fillStyle = i === 1 ? '#1E3A5F' : '#FFFFFF';
+            ctx.font = "700 14px 'Plus Jakarta Sans', system-ui, sans-serif";
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(persen(chart, i), x, y);
+            ctx.restore();
+          });
+        }
+      }]
     });
+
+    function persen(chart, i) {
+      const data = chart.data.datasets[0].data;
+      const total = data.reduce((a, b) => a + b, 0);
+      return Math.round(data[i] / total * 100) + '%';
+    }
   </script>
 </body>
 </html>
